@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quan ly don thuoc</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        .menu { display: flex; gap: 12px; margin-bottom: 16px; }
+        .message { padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+        .ok { background: #eaf8ea; color: #215c21; }
+        .error { background: #fdeaea; color: #842029; }
+        table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+        th, td { border: 1px solid #d8d8d8; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+        .actions { display: flex; gap: 8px; }
+        form.inline { display: inline; }
+        input, button { padding: 6px 10px; }
+    </style>
+</head>
+<body>
+<h2>Trang quan ly Don thuoc</h2>
+
+<div class="menu">
+    <a th:href="@{/don-thuoc}">Xem danh sach don thuoc</a>
+    <a th:href="@{/don-thuoc/new}">Them don thuoc moi</a>
+</div>
+
+<div th:if="${message}" class="message ok" th:text="${message}"></div>
+<div th:if="${error}" class="message error" th:text="${error}"></div>
+
+<form th:action="@{/don-thuoc}" method="get">
+    <label for="maBenhNhan">Tim theo ma benh nhan:</label>
+    <input id="maBenhNhan" type="text" name="maBenhNhan" th:value="${maBenhNhan}">
+    <button type="submit">Tim</button>
+    <a th:href="@{/don-thuoc}">Xoa loc</a>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Ma benh nhan</th>
+        <th>Ten thuoc</th>
+        <th>So luong</th>
+        <th>Ngay ke don</th>
+        <th>Huong dan</th>
+        <th>Thao tac</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(dsDonThuoc)}">
+        <td colspan="7">Khong co don thuoc nao.</td>
+    </tr>
+    <tr th:each="donThuoc : ${dsDonThuoc}">
+        <td th:text="${donThuoc.id}"></td>
+        <td th:text="${donThuoc.maBenhNhan}"></td>
+        <td th:text="${donThuoc.tenThuoc}"></td>
+        <td th:text="${donThuoc.soLuong}"></td>
+        <td th:text="${donThuoc.ngayKeDon}"></td>
+        <td th:text="${donThuoc.huongDan}"></td>
+        <td>
+            <div class="actions">
+                <a th:href="@{/don-thuoc/{id}/edit(id=${donThuoc.id})}">Sua</a>
+                <form class="inline" th:action="@{/don-thuoc/{id}/delete(id=${donThuoc.id})}" method="post"
+                      onsubmit="return confirm('Ban chac chan muon xoa don thuoc nay?')">
+                    <button type="submit">Xoa</button>
+                </form>
+            </div>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+

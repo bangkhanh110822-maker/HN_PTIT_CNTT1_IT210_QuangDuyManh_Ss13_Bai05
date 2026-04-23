@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.bai05_ss13.model.DonThuocValidationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-23T02:50:41.472Z" hostname="MSI" time="0.259">
+  <properties/>
+  <testcase name="shouldAcceptValidSoLuong()" classname="com.example.bai05_ss13.model.DonThuocValidationTest" time="0.236"/>
+  <testcase name="shouldRejectNegativeSoLuong()" classname="com.example.bai05_ss13.model.DonThuocValidationTest" time="0.011"/>
+  <system-out><![CDATA[09:50:41.571 [Test worker] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.0.1.Final
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

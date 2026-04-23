@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Cap nhat don thuoc' : 'Them don thuoc'">Don thuoc</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        .menu { display: flex; gap: 12px; margin-bottom: 16px; }
+        .form-row { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; }
+        input, textarea { width: 360px; padding: 7px; }
+        .error { color: #c62828; font-size: 13px; margin-top: 4px; }
+    </style>
+</head>
+<body>
+<h2 th:text="${isEdit} ? 'Cap nhat don thuoc' : 'Them don thuoc moi'"></h2>
+
+<div class="menu">
+    <a th:href="@{/don-thuoc}">Xem danh sach don thuoc</a>
+    <a th:href="@{/don-thuoc/new}">Them don thuoc moi</a>
+</div>
+
+<form th:object="${donThuocForm}"
+      th:action="${isEdit} ? @{/don-thuoc/{id}/edit(id=${donThuocForm.id})} : @{/don-thuoc/new}"
+      method="post">
+    <div class="form-row">
+        <label for="maBenhNhan">Ma benh nhan</label>
+        <input id="maBenhNhan" type="text" th:field="*{maBenhNhan}">
+        <div class="error" th:if="${#fields.hasErrors('maBenhNhan')}" th:errors="*{maBenhNhan}"></div>
+    </div>
+
+    <div class="form-row">
+        <label for="tenThuoc">Ten thuoc</label>
+        <input id="tenThuoc" type="text" th:field="*{tenThuoc}">
+        <div class="error" th:if="${#fields.hasErrors('tenThuoc')}" th:errors="*{tenThuoc}"></div>
+    </div>
+
+    <div class="form-row">
+        <label for="soLuong">So luong</label>
+        <input id="soLuong" type="number" min="0" th:field="*{soLuong}">
+        <div class="error" th:if="${#fields.hasErrors('soLuong')}" th:errors="*{soLuong}"></div>
+    </div>
+
+    <div class="form-row">
+        <label for="ngayKeDon">Ngay ke don</label>
+        <input id="ngayKeDon" type="date" th:field="*{ngayKeDon}">
+        <div class="error" th:if="${#fields.hasErrors('ngayKeDon')}" th:errors="*{ngayKeDon}"></div>
+    </div>
+
+    <div class="form-row">
+        <label for="huongDan">Huong dan su dung</label>
+        <textarea id="huongDan" rows="4" th:field="*{huongDan}"></textarea>
+        <div class="error" th:if="${#fields.hasErrors('huongDan')}" th:errors="*{huongDan}"></div>
+    </div>
+
+    <button type="submit" th:text="${isEdit} ? 'Cap nhat' : 'Them moi'"></button>
+    <a th:href="@{/don-thuoc}">Huy</a>
+</form>
+</body>
+</html>
+
